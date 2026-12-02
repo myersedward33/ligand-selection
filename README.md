@@ -2,8 +2,6 @@
 
 **Edward Myers** · 26 November 2026
 
-Code: [`myersedward33/ligand-selection`](https://github.com/myersedward33/ligand-selection) (MIT licence). The raw data are not redistributed.
-
 ## Contents
 
 - [Software](#software)
