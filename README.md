@@ -21,7 +21,7 @@ All code was written in Python 3.10.12; relevant libraries include scikit-learn 
 
 ## Research question and hypotheses
 
-Across the reactivity-cliffs datasets of Newman-Stonebraker et al., a single steric descriptor, %V<sub>bur</sub>(min), classifies monodentate phosphines as active or inactive at a threshold near 32% [1]. Does a multivariate model over Kraken's 190 DFT descriptors classify them better, and if so, which descriptors carry the extra signal?
+Across the reactivity-cliffs datasets of *Univariate Classification of Phosphine Ligation State and Reactivity in Cross-Coupling Catalysis*, a single steric descriptor, %V<sub>bur</sub>(min), classifies monodentate phosphines as active or inactive at a threshold near 32% [1]. Does a multivariate model over Kraken's 190 DFT descriptors classify them better, and if so, which descriptors carry the extra signal?
 
 - **H1 (primary).** The cross-validated elastic-net model beats the cross-validated baseline by at least 0.10 MCC (leave-one-ligand-out) on a majority of the eligible primary datasets.
 - **H2.** On the Ni datasets (I–V), logistic regression on %V<sub>bur</sub>(min) + %V<sub>bur</sub>(Boltz) beats %V<sub>bur</sub>(min) alone by at least 0.05 MCC. This hypothesis is based on the JACS 2022 paper, where %V<sub>bur</sub>(Boltz) separated Buchwald-type ligands that %V<sub>bur</sub>(min) could not [4].

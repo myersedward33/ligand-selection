@@ -1,6 +1,6 @@
 # Manual Checkpoint Sign-offs
 
-Claude does not fill in this file.
+Claude does not touch this file.
 
 ## Spot-check of the extracted SI data
 
