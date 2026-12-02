@@ -1,4 +1,6 @@
 """Step 1 checks: the config is complete and the raw files match the registered snapshot."""
+import pytest
+
 from ligsel.acquire import verify
 from ligsel.paths import load_config
 
@@ -14,5 +16,6 @@ def test_config_lists_required_files():
     assert all("source" in spec for spec in files.values())
 
 
+@pytest.mark.needs_raw
 def test_raw_files_match_manifest():
     assert verify() == []

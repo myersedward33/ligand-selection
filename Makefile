@@ -1,12 +1,12 @@
 # Every table and figure is rebuilt from the raw files by `make all`.
 PY ?= python
 
-.PHONY: all register verify kraken extract join features characterise baseline models hypotheses splits selection controls freeze external errors tepid test clean
+.PHONY: all register verify kraken extract join features characterize baseline models hypotheses splits selection controls freeze external errors tepid test clean
 
 TEPID_PY ?= $(HOME)/venv-tepid/bin/python
 TEPID_DIR ?= $(HOME)/ext/TEPid
 
-all: verify kraken extract join features characterise baseline models hypotheses splits selection controls
+all: verify kraken extract join features characterize baseline models hypotheses splits selection controls
 
 
 register:   ## record checksums of the raw files (run once per snapshot)
@@ -27,11 +27,11 @@ join:       ## step 9: SI ligands to Kraken 2025 by structure; stops below min_m
 features:   ## step 13: the five feature views and dropped columns
 	$(PY) -m ligsel.features
 
-tepid:      ## step 11 (optional, separate env): TEPid predictions, see scripts/run_tepid.py
-	$(TEPID_PY) scripts/run_tepid.py $(TEPID_DIR) .
+tepid:      ## step 11 (optional, separate env): TEPid predictions, see ligsel/run_tepid.py
+	$(TEPID_PY) ligsel/run_tepid.py $(TEPID_DIR) .
 
-characterise:  ## steps 11-12: correlation figure, TEP figure (needs make tepid first)
-	$(PY) -m ligsel.characterise
+characterize:  ## steps 11-12: correlation figure, TEP figure (needs make tepid first)
+	$(PY) -m ligsel.characterize
 
 baseline:   ## step 14: reproduce the published thresholds (the gate)
 	$(PY) -m ligsel.baseline

@@ -1,5 +1,6 @@
 """Steps 9, 13 and 14: the join is complete, the views are as specified, the baseline code is right."""
 import pandas as pd
+import pytest
 
 from ligsel.features import feature_columns
 from ligsel.paths import RESULTS_DIR
@@ -11,6 +12,7 @@ def test_every_modelled_dataset_fully_matched():
     assert (used["match_rate"] == 1.0).all()
 
 
+@pytest.mark.needs_build
 def test_feature_views():
     sizes = {v: len(feature_columns(v)) for v in ("boltz", "min", "max", "vburminconf", "all")}
     assert sizes == {"boltz": 78, "min": 76, "max": 78, "vburminconf": 75, "all": 185}
@@ -35,6 +37,7 @@ def test_ligand_classes():
     assert ligand_class("CP(c1ccccc1)c1ccccc1") == "alkyl-aryl"                              # PMePh2
 
 
+@pytest.mark.needs_build
 def test_fast_stump_matches_tree_stump():
     from ligsel.controls import FastBestStump
     from ligsel.features import dropped_columns, feature_columns
@@ -46,6 +49,7 @@ def test_fast_stump_matches_tree_stump():
         assert a.selected_ == b.selected_ and (a.predict(X) == b.predict(X)).all()
 
 
+@pytest.mark.needs_build
 def test_gradient_boost_actually_splits():
     # regression test: with the library's default min_samples_leaf (20), every tree was a single leaf
     from ligsel.features import dropped_columns, feature_columns

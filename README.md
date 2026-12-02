@@ -5,6 +5,7 @@
 ## Contents
 
 - [Software](#software)
+- [Reproducing the results](#reproducing-the-results)
 - [Research question and hypotheses](#research-question-and-hypotheses)
 - [Methodology](#methodology)
 - [Results](#results)
@@ -16,6 +17,43 @@
 ## Software
 
 All code was written in Python 3.10.12; relevant libraries include scikit-learn 1.7.2, NumPy 2.2.6, pandas 2.3.3, SciPy and RDKit. TEPid was run in a separate pinned environment (LightGBM 3.3.5, scikit-learn 1.2.2).
+
+## Reproducing the results
+
+Run everything from the repository root.
+
+```bash
+# pdftotext, used to read the SI tables: brew install poppler (macOS) or apt install poppler-utils (Linux)
+python3.10 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest ligsel   # tests that need the raw data skip until it is present
+```
+
+The raw files (the Kraken library and the papers' SI) are licensed and not in this repository. `config.yaml` lists each one with its source. Put them where `config.yaml` says (by default the folder above this repository), or point `LIGSEL_RAW_DIR` at the folder holding them. Then run the pipeline in order:
+
+```bash
+python -m ligsel.acquire verify       # raw files match the checksums in data/raw_manifest.json
+python -m ligsel.parse_kraken         # units, descriptor families, 2021-2025 ID crosswalk
+python -m ligsel.extract_si           # SI yield and threshold tables
+python -m ligsel.join                 # SI ligands to Kraken 2025 by structure (Table 2)
+python -m ligsel.features             # the five feature views and dropped descriptors
+python -m ligsel.characterize         # descriptor correlation and TEP figures
+python -m ligsel.baseline             # reproduce the published thresholds, the gate (Table 3)
+python -m ligsel.models               # the model ladder, about an hour on 4 cores (Tables 4-5, Figure 1)
+python -m ligsel.summarise            # score H1-H3
+python -m ligsel.splits overlap       # ligand overlap between datasets
+python -m ligsel.splits               # leave-class-out, leave-dataset-out, grouped CV (Table 6, Figure 2)
+python -m ligsel.selection pairs      # best-pair choices
+python -m ligsel.selection            # stability selection, 500 bootstraps (Table 7)
+python -m ligsel.controls             # negative controls, 500-permutation nulls (Table 9)
+python -m ligsel.errors               # worst-predicted ligands (Table 10, Figure 4)
+```
+
+The TEP figure needs TEPid predictions first, made in TEPid's own pinned environment: `path/to/tepid-env/bin/python ligsel/run_tepid.py path/to/TEPid .`. Without them, `ligsel.characterize` skips that figure.
+
+The external test (Table 8, Figure 3) was frozen with `python -m ligsel.freeze` and scored once with `python -m ligsel.external`, after the `frozen` tag. Its result is committed, and `ligsel.external` refuses to score it again.
+
+The `Makefile` runs the same steps (`make all`, `make errors`, `make test`) for anyone who prefers it.
 
 ## Research question and hypotheses
 
@@ -29,7 +67,7 @@ Across the reactivity-cliffs datasets of *Univariate Classification of Phosphine
 
 ## Methodology
 
-The questions, hypotheses, models and success criterion were pre-registered (git tag `prereg`) before any models were fitted. Later changes are listed with dates and reasons in the deviations log (`docs/preregistration.md`, section 9).
+The questions, hypotheses, models and success criterion were pre-registered (git tag `prereg`) before any models were fitted. Later changes are listed with dates and reasons in the deviations log (`docs/preregistration.md`, section 10).
 
 I began by collecting open-source data on a large ligand set that I could then fit a model ladder to. Descriptors to classify the ligands came from the Kraken 2025 release, which contains 1,614 monodentate phosphines with 190 DFT descriptors each [3, 16]. Ligand reactivity was assessed using yields from the SI of the Newman-Stonebraker et al. reactivity-cliffs study [1, 2] and its JACS 2022 follow-up [4], following each dataset's published yield cutoff.
 
@@ -70,7 +108,7 @@ To assess H5, an external frozen test was used. The model chosen was an elastic 
 
 ## Results
 
-All MCCs are leave-one-ligand-out with a 95% bootstrap interval unless stated otherwise. Δ is the elastic net minus the cross-validated baseline. Every number below can be regenerated from the files named in each caption (`make all`, then `make freeze` and `make external` for the external test).
+All MCCs are leave-one-ligand-out with a 95% bootstrap interval unless stated otherwise. Δ is the elastic net minus the cross-validated baseline. Every number below can be regenerated from the files named in each caption with the commands in [Reproducing the results](#reproducing-the-results).
 
 **Table 2.** All 18 datasets joined to Kraken at a 100% match rate: 661 primary rows over 194 ligands, with 31–67% of ligands active.
 
