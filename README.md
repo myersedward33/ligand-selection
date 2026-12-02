@@ -1,6 +1,6 @@
 # ligand-selection
 
-**Question.** Across the reactivity-cliffs datasets in *Univariate Classification of Phosphine Ligation State and Reactivity in Cross-Coupling Catalysis*, a single steric descriptor, %V_bur(min), classifies monodentate phosphines as active or inactive at a threshold near 32% (Newman-Stonebraker, 2021). Does a multivariate model over Kraken's 190 DFT descriptors classify this threshold better, and if so, which descriptors carry the extra signal
+Across the reactivity-cliffs datasets of *Univariate Classification of Phosphine Ligation State and Reactivity in Cross-Coupling Catalysis*, a single steric descriptor, %V_bur(min), classifies monodentate phosphines as active or inactive at a threshold near 32%. (Newman-Stonebraker et al.) Does a multivariate model over Kraken's 190 DFT descriptors classify them better, and if so, which descriptors carry the extra signal?
 
 ## Run it
 
