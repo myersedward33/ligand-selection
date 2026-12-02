@@ -29,7 +29,9 @@ All code was written in Python 3.10.12; relevant libraries include scikit-learn 
 
 ## Reproducing the results
 
-Run everything from the repository root.
+All results were reproduced from the raw files on 2 December 2026 on a second machine with the pinned packages: every table matches to two decimals except the random forest rung, which differs by up to 0.06 MCC on individual datasets and up to 0.02 on the pooled values in Table 6. Random forest split choices among near-identical descriptors are sensitive to floating-point differences between machines. The conclusion was unchanged, and the committed tables are from the original run.
+
+To reproduce, run everything from the repository root.
 
 ```bash
 # pdftotext, used to read the SI tables: brew install poppler (macOS) or apt install poppler-utils (Linux)
@@ -63,8 +65,6 @@ The TEP figure needs TEPid predictions first, made in TEPid's own pinned environ
 The external test (Table 8, Figure 3) was frozen with `python -m ligsel.freeze` and scored once with `python -m ligsel.external`, after the `frozen` tag. Its result is committed, and `ligsel.external` refuses to score it again.
 
 The `Makefile` runs the same steps (`make all`, `make errors`, `make test`) for anyone who prefers it.
-
-All results were successfully reproduced from the raw files on 2 December 2026 on a second machine with the pinned packages: every table matches to two decimals except the random forest rung, which differs by up to 0.06 MCC on individual datasets and up to 0.02 on the pooled values in Table 6. Random forest split choices among near-identical descriptors are sensitive to floating-point differences between machines. The conclusion was unchanged; the committed tables are from the original run.
 
 ## Research question and hypotheses
 
