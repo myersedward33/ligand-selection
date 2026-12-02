@@ -67,7 +67,7 @@ Across the reactivity-cliffs datasets of *Univariate Classification of Phosphine
 
 ## Methodology
 
-The questions, hypotheses, models and success criterion were pre-registered (git tag `prereg`) before any models were fitted. Later changes are listed with dates and reasons in the deviations log (`docs/preregistration.md`, section 10).
+The questions, hypotheses, models and success criterion were pre-registered in commit 73e0664 (23 November 2026), before any model was fitted (first model fit: commit 587f332, 24 November). The prereg tag marks that commit; it was added on 1 December 2026 because the original tag was never pushed. Later changes are listed with dates and reasons in the deviations log (`docs/preregistration.md`, section 10).
 
 I began by collecting open-source data on a large ligand set that I could then fit a model ladder to. Descriptors to classify the ligands came from the Kraken 2025 release, which contains 1,614 monodentate phosphines with 190 DFT descriptors each [3, 16]. Ligand reactivity was assessed using yields from the SI of the Newman-Stonebraker et al. reactivity-cliffs study [1, 2] and its JACS 2022 follow-up [4], following each dataset's published yield cutoff.
 
