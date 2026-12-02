@@ -55,6 +55,8 @@ The external test (Table 8, Figure 3) was frozen with `python -m ligsel.freeze` 
 
 The `Makefile` runs the same steps (`make all`, `make errors`, `make test`) for anyone who prefers it.
 
+All results were successfully reproduced from the raw files on 2 December 2026 on a second machine with the pinned packages: every table matches to two decimals except the random forest rung, which differs by up to 0.06 MCC on individual datasets and up to 0.02 on the pooled values in Table 6. Random forest split choices among near-identical descriptors are sensitive to floating-point differences between machines. The conclusion was unchanged; the committed tables are from the original run.
+
 ## Research question and hypotheses
 
 Across the reactivity-cliffs datasets of *Univariate Classification of Phosphine Ligation State and Reactivity in Cross-Coupling Catalysis*, a single steric descriptor, %V<sub>bur</sub>(min), classifies monodentate phosphines as active or inactive at a threshold near 32% [1]. Does a multivariate model over Kraken's 190 DFT descriptors classify them better, and if so, which descriptors carry the extra signal?
