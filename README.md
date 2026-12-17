@@ -12,7 +12,7 @@
 >
 > Hypotheses pre-registered before any model was fitted · external test frozen and scored once · reproduced from raw data on a second machine.
 
-![Figure 1: per-dataset leave-one-ligand-out MCC for the threshold and the elastic net](figures/fig1_h1_elastic_net_vs_threshold.png)
+![Figure 1: per-dataset leave-one-ligand-out MCC for the threshold and the elastic net](ures/1.jpeg)
 ## Contents
 
 - [Software](#software)
@@ -167,7 +167,7 @@ All MCCs are leave-one-ligand-out with a 95% bootstrap interval unless stated ot
 
 *Sources: `results/tables/baseline_reproduction.csv`; sign-off, `docs/signoffs.md`.*
 
-![Figure 1: per-dataset leave-one-ligand-out MCC with 95% intervals for the cross-validated threshold and the elastic net](figures/fig1_h1_elastic_net_vs_threshold.png)
+![Figure 1: per-dataset leave-one-ligand-out MCC with 95% intervals for the cross-validated threshold and the elastic net](figures/Fig1.jpeg)
 
 **Figure 1.** The elastic net clears the pre-registered +0.10 MCC bar on only 3 of 10 datasets, and its intervals overlap the threshold's on most.
 *Source: `results/tables/ladder_per_dataset.csv` (view = all; rungs `baseline_cv` and `elastic_net`). Dataset X excluded (n = 28).*
@@ -205,7 +205,7 @@ All MCCs are leave-one-ligand-out with a 95% bootstrap interval unless stated ot
 
 *H2 is defined on the Ni datasets only. Δ values are computed from unrounded MCCs. Source: `results/tables/hypotheses_h1_h3.md`.*
 
-![Figure 2: median MCC under repeated 5-fold vs leave-one-class-out for four models](figures/fig2_seen_vs_unseen_ligand_classes.png)
+![Figure 2: median MCC under repeated 5-fold vs leave-one-class-out for four models](figures/Fig2.jpeg)
 
 **Figure 2.** Model accuracy on ligand classes seen vs. not seen in training. The more flexible the model, the more it loses on ligand classes it has not seen. The threshold loses nothing, while the random forest loses 0.40 MCC.
 *Source: `results/tables/split_summary_per_dataset.csv`.*
@@ -259,7 +259,7 @@ Bold = best in row. † II–V share the same 90 ligands, so holding out one of 
 
 *Sources: `results/tables/external_test.csv`, `external_test_differences.csv`, `external_errors.csv`; model `models/frozen_ni_pool.json`, tag `frozen`.*
 
-![Figure 3: structures of the 12 active ligands in JACS 2022 Reaction III, labelled with %V_bur(min) and whether each model found them](figures/fig3_external_test_actives.png)
+![Figure 3: structures of the 12 active ligands in JACS 2022 Reaction III, labelled with %V_bur(min) and whether each model found them](figures/Fig3.jpeg)
 
 **Figure 3.** The 12 actives in JACS 2022 Reaction III, each labelled with its %V<sub>bur</sub>(min) and whether each model found it. The elastic net misses 7 of the 11 Buchwald-type actives, all sitting just under the threshold at %V<sub>bur</sub>(min) 29.6–31.7, and the threshold finds every one.
 *Source: `results/figures/external_actives.png`.*
@@ -290,7 +290,7 @@ Bold = p < 0.05.
 Bold = the lower error of the two models.
 *Sources: `results/tables/error_by_class.csv`, `ligand_errors.csv`, `results/worst_ligand_report.md`.*
 
-![Figure 4: structures of the 16 most often misclassified ligands, with elastic-net and threshold error counts](figures/fig4_worst_predicted_ligands.png)
+![Figure 4: structures of the 16 most often misclassified ligands, with elastic-net and threshold error counts](figures/Fig4.jpeg)
 
 **Figure 4.** The 16 ligands with the most elastic-net errors across datasets, with the elastic-net and threshold error counts under each. The most often misclassified ligands are small, inactive non-biaryls with %V<sub>bur</sub>(min) 21–29 in the Ni reactions II–V, and both models get them wrong together.
 *Source: `results/figures/worst_ligands.png`.*
