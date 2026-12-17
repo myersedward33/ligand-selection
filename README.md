@@ -12,7 +12,7 @@
 >
 > Hypotheses pre-registered before any model was fitted · external test frozen and scored once · reproduced from raw data on a second machine.
 
-![Figure 1: per-dataset leave-one-ligand-out MCC for the threshold and the elastic net](ures/1.jpeg)
+![Figure 1: per-dataset leave-one-ligand-out MCC for the threshold and the elastic net](figures/Fig1.jpeg)
 ## Contents
 
 - [Software](#software)
