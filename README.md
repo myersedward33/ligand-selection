@@ -2,7 +2,9 @@
 
 **Edward Myers** · 26 November 2026
 
-> **Short answer: No.** Newman-Stonebraker et al. [1] showed that one steric descriptor, %V<sub>bur</sub>(min), splits phosphine ligands into active and inactive at a threshold near 32%. I tested whether a multivariate model over 185 Kraken DFT descriptors does better, across 11 Ni- and Pd-catalysed cross-coupling datasets (661 rows, 194 ligands).
+> **Short answer: No.**
+>
+> Newman-Stonebraker et al. [1] showed that one steric descriptor, %V<sub>bur</sub>(min), splits phosphine ligands into active and inactive at a threshold near 32%. I tested whether a multivariate model over 185 Kraken DFT descriptors does better, across 11 Ni- and Pd-catalysed cross-coupling datasets (661 rows, 194 ligands).
 >
 > - The pre-registered elastic net beat the cross-validated threshold by ≥ 0.10 MCC on only **3 of 10** datasets (median MCC 0.49 vs 0.47).
 > - On a reaction it never saw, the frozen elastic net scored **at chance (MCC = 0.00)**, while the threshold found all 12 active ligands (MCC 0.46).
